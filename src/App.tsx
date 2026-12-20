@@ -1,8 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowDownRight, ArrowRight, ArrowUpRight, ShieldCheck, ScanEye, Monitor,
   Camera, LockKeyhole, ChartNoAxesCombined, BookOpen, CalendarDays,
-  LayoutDashboard, Check, Menu, X,
+  LayoutDashboard, GraduationCap, Check, Menu, X,
   Play, Sparkles, MoveUpRight
 } from "lucide-react";
 
@@ -39,7 +39,7 @@ const copy: Record<Language, Copy> = {
     shotTitle: "Capture restrictions", shotDesc: "Restrict supported capture methods inside the exam experience. Operating-system capture cannot be universally blocked.",
     cameraTitle: "AI camera review", cameraDesc: "An opt-in camera check can flag a possible phone for teacher review — never an automatic accusation.",
     investmentLabel: "THE PROJECT", investmentTitle: "A complete digital teaching platform.", investmentDesc: "One-time project investment for the proposed scope shown here.",
-    videoLabel: "A CLOSER LOOK", videoTitle: "See the exam experience in motion.", videoDesc: "A motion-led product walkthrough can demonstrate the student exam flow, focus state and teacher review experience. The final video is not attached yet.",
+    videoLabel: "A CLOSER LOOK", videoTitle: "See the exam experience in motion.", videoDesc: "The secure-exam walkthrough is ready for your MP4. Add your finished video at public/videos/secure-exam-demo.mp4 to activate playback.",
     ctaTitle: "Let's make teaching feel simpler.", ctaDesc: "A short conversation is all it takes to review the concept, priorities and next steps.",
     ctaButton: "Discuss the proposal", footer: "A PRIVATE CONCEPT · PREPARED FOR MINA NAGY", booking: "SAT & ACT MATH"
   },
@@ -61,11 +61,15 @@ const copy: Record<Language, Copy> = {
     shotTitle: "قيود التقاط الشاشة", shotDesc: "تقييد وسائل الالتقاط المدعومة داخل تجربة الامتحان. لا يمكن منع كل وسائل التصوير على مستوى نظام التشغيل.",
     cameraTitle: "مراجعة الكاميرا بالذكاء الاصطناعي", cameraDesc: "فحص اختياري بالكاميرا يرصد هاتفًا محتملًا لمراجعة المدرس، دون اتهام تلقائي.",
     investmentLabel: "المشروع", investmentTitle: "منصة تعليمية رقمية متكاملة.", investmentDesc: "تكلفة تنفيذ لمرة واحدة حسب نطاق العمل المقترح الموضح هنا.",
-    videoLabel: "نظرة أقرب", videoTitle: "شاهد تجربة الامتحان أثناء العمل.", videoDesc: "يمكن لفيديو توضيحي متحرك عرض تجربة الطالب وحالة التركيز ومراجعة المدرس. الفيديو النهائي لم تتم إضافته بعد.",
+    videoLabel: "نظرة أقرب", videoTitle: "شاهد تجربة الامتحان أثناء العمل.", videoDesc: "أضف ملف الفيديو بصيغة MP4 إلى public/videos/secure-exam-demo.mp4 لتفعيل تشغيل العرض التوضيحي.",
     ctaTitle: "لنجعل التدريس أبسط.", ctaDesc: "مكالمة قصيرة لمراجعة الفكرة والأولويات والخطوات التالية.",
     ctaButton: "ناقش المقترح", footer: "تصوّر خاص · مُعدّ لمستر مينا ناجي", booking: "SAT & ACT MATH"
   }
 };
+
+const SECURE_EXAM_VIDEO_SRC = "/videos/secure-exam-demo.mp4";
+const SECURE_EXAM_POSTER = "/assets/secure-exam-poster.svg";
+const WHATSAPP_URL = "https://wa.me/201129022291?text=Hello%2C%20I%27d%20like%20to%20discuss%20the%20proposed%20SAT%20%26%20ACT%20Mathematics%20platform.";
 
 const features = [
   { icon: BookOpen, n: "01", title: "Course & lesson library", desc: "Organised SAT Math, ACT Math and Foundation programmes with recorded lessons, PDFs and resources." },
@@ -81,6 +85,8 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [examStarted, setExamStarted] = useState(false);
   const [cameraOn, setCameraOn] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const t = copy[language];
   const isArabic = language === "ar";
 
@@ -183,10 +189,10 @@ function App() {
 
       <section className="walkthrough section-pad">
         <div className="section-meta"><span>{t.videoLabel}</span><span>PRODUCT WALKTHROUGH</span></div>
-        <div className="walkthrough-layout"><div><h2>{t.videoTitle}</h2><p>{t.videoDesc}</p><div className="video-status"><span className="status-dot" /> 15-SECOND VIDEO RENDERED · WEBSITE EMBED PENDING</div></div><div className="video-placeholder"><div className="video-window"><div className="window-bar"><i /><i /><i /><span>SECURE EXAM / PREVIEW</span></div><div className="video-screen"><div className="video-lock"><ShieldCheck size={38} /><span>FOCUS MODE</span><b>EXAM IN PROGRESS</b></div><div className="video-lines"><i /><i /><i /><i /></div></div></div><div className="video-caption"><span>01 — STUDENT EXAM VIEW</span><span>16:9 / MOTION CONCEPT</span></div><div className="video-play"><Play size={15} fill="currentColor" /> MOTION PREVIEW CONCEPT</div></div></div>
+        <div className="walkthrough-layout"><div><h2>{t.videoTitle}</h2><p>{t.videoDesc}</p><div className="video-status"><span className="status-dot" /> {videoReady ? "VIDEO READY · MP4 PLAYBACK ENABLED" : "VIDEO SLOT READY · MP4 SOURCE CONFIGURED"}</div></div><div className="video-placeholder"><div className="video-frame"><video ref={videoRef} className="walkthrough-video" src={SECURE_EXAM_VIDEO_SRC} poster={SECURE_EXAM_POSTER} preload="metadata" playsInline controls={videoReady} onCanPlay={() => setVideoReady(true)} onError={() => setVideoReady(false)} aria-label="Secure exam experience walkthrough" />{!videoReady && <div className="video-poster"><img src={SECURE_EXAM_POSTER} alt="Secure exam walkthrough poster" /><span className="video-poster-label">SECURE EXAM / PRODUCT FILM</span></div>}</div><div className="video-caption"><span>SECURE EXAM WALKTHROUGH</span><span>16:9 / MP4</span></div><button className="video-play video-play-button" type="button" disabled={!videoReady} onClick={() => { void videoRef.current?.play(); }}><Play size={15} fill="currentColor" /> {videoReady ? "PLAY VIDEO" : "ADD MP4 TO ENABLE PLAYBACK"}</button></div></div>
       </section>
 
-      <section className="contact" id="contact"><div className="contact-inner"><span className="overline">THE NEXT STEP</span><h2>{t.ctaTitle}</h2><p>{t.ctaDesc}</p><a className="contact-button" href="https://wa.me/?text=Hello%20Mina%2C%20I%27d%20like%20to%20walk%20you%20through%20the%20website%20proposal." target="_blank" rel="noreferrer">{t.ctaButton}<ArrowUpRight size={18} /></a><div className="contact-orbit orbit-one" /><div className="contact-orbit orbit-two" /></div></section>
+      <section className="contact" id="contact"><div className="contact-inner"><span className="overline">THE NEXT STEP</span><h2>{t.ctaTitle}</h2><p>{t.ctaDesc}</p><a className="contact-button" href={WHATSAPP_URL} target="_blank" rel="noreferrer">{t.ctaButton}<ArrowUpRight size={18} /></a><div className="contact-orbit orbit-one" /><div className="contact-orbit orbit-two" /></div></section>
       <footer className="footer"><a className="brand" href="#top"><span className="brand-mark">MN</span><span className="brand-name">MINA NAGY<span> / {t.booking}</span></span></a><span>{t.footer}</span><span>© 2026</span></footer>
     </main>
   );

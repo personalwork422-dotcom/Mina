@@ -61,3 +61,21 @@
  .quote-band:after{font-size:120px;top:-25px}
  .security-stamp{display:none}
 }
+
+
+/* Secure exam MP4 player */
+.video-placeholder{padding:16px;border-radius:5px}
+.video-frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:#172e24;box-shadow:0 14px 34px rgba(20,45,32,.16)}
+.walkthrough-video{display:block;width:100%;height:100%;object-fit:cover;background:#172e24}
+.video-poster{position:absolute;inset:0;display:grid;place-items:center;background:#172e24}
+.video-poster img{display:block;width:100%;height:100%;object-fit:cover}
+.video-poster-label{position:absolute;left:18px;bottom:16px;color:#fff;font:8px var(--mono);letter-spacing:.12em;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.video-play-button{position:relative;left:auto;bottom:auto;transform:none;margin-top:14px;border:0;cursor:pointer}
+.video-play-button:disabled{opacity:.68;cursor:not-allowed;box-shadow:none}
+.video-play-button:not(:disabled):hover{background:#102f22;transform:translateY(-2px)}
+.video-caption{gap:12px}
+@media(max-width:700px){
+ .video-placeholder{padding:10px}
+ .video-poster-label{left:11px;bottom:10px;font-size:7px}
+ .video-play-button{width:100%;justify-content:center;padding:12px}
+}
