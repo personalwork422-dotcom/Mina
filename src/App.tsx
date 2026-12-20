@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import {
   ArrowDownRight, ArrowRight, ArrowUpRight, ShieldCheck, ScanEye, Monitor,
   Camera, LockKeyhole, ChartNoAxesCombined, BookOpen, CalendarDays,
-  MessageCircle, GraduationCap, LayoutDashboard, Check, Menu, X,
-  Play, Sparkles, CircleCheck, MoveUpRight
+  LayoutDashboard, Check, Menu, X,
+  Play, Sparkles, MoveUpRight
 } from "lucide-react";
 
 type Language = "en" | "ar";
