@@ -78,7 +78,7 @@
    <video id="walkthrough" controls playsinline preload="none" poster="assets/walkthrough-poster.svg" hidden></video>
   </div>
   <div class="film-meta"><span data-ar="المخطط: 60–70 ثانية · تعليق صوتي عربي · ترجمة مرئية" data-en="Planned: 60–70 seconds · Arabic voiceover · on-screen captions">المخطط: 60–70 ثانية · تعليق صوتي عربي · ترجمة مرئية</span><div class="film-formats"><span>16:9 LANDSCAPE</span><span>9:16 VERTICAL</span></div></div>
-  <div class="film-status" id="filmStatus" data-ar="ملف الأنيميشن قيد الإنتاج. ستُضاف النسختان النهائيتان بعد اكتمال التوليد والمراجعة." data-en="The animation is in production. Final landscape and vertical cuts will be added after generation and review.">معاينة التصميم متاحة. ملفا الفيديو النهائيان سيُضافان بعد تسجيل walkthrough فعلي للموقع.</div>
+  <div class="film-status" id="filmStatus" data-ar="سيظهر فيديو الأنيميشن هنا بعد اكتمال الرندر النهائي بنسختيه الأفقية والطولية." data-en="The animation will appear here once the final landscape and vertical renders are ready.">معاينة التصميم متاحة. ملفا الفيديو النهائيان سيُضافان بعد تسجيل walkthrough فعلي للموقع.</div>
  </div>
 </section>
 <section class="closing">
@@ -108,7 +108,7 @@ play.addEventListener('click',()=>{
  video.load();
  video.play().then(()=>{play.hidden=true;document.getElementById('filmPoster').hidden=true;}).catch(()=>{
  video.hidden=true;
- status.textContent=english?'The final walkthrough video has not been added yet.':'ملف الفيديو النهائي لم يُضف بعد. المعاينة البصرية أعلاه توضح شكل القسم.';
+ status.textContent=english?'The final animation video has not been rendered and attached yet.':'ملف الفيديو النهائي لم يُضف بعد. المعاينة البصرية أعلاه توضح شكل القسم.';
  });
 });
 video.addEventListener('ended',()=>{play.hidden=false;document.getElementById('filmPoster').hidden=false;video.hidden=true;});
